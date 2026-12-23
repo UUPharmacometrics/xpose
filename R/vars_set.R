@@ -63,7 +63,7 @@ set_var_types <- function(xpdb, .problem = NULL, ..., auto_factor = TRUE, quiet)
   
   args <- args %>%
     dplyr::tibble(col = ., type = names(.)) %>% 
-    dplyr::mutate(type = stringr::str_replace(.$type, '\\d$', ''))
+    dplyr::mutate(type = stringr::str_replace(.$type, '\\d+$', ''))
   
   dat <- dat %>% 
     dplyr::mutate(grouping = .$problem) %>% 
